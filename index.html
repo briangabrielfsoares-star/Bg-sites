@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BG Sites — Monte seu site em poucos cliques</title>
+  <meta name="description" content="Monte o orçamento do seu site ao vivo, escolha modelo, estilo, funcionalidades e envie tudo pelo WhatsApp." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar" id="topo">
+    <a class="brand" href="#topo" aria-label="BG Sites início">
+      <span class="brand-mark">BG</span>
+      <span>
+        <strong>BG Sites</strong>
+        <small>sites simples, bonitos e rápidos</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#modelos">Modelos</a>
+      <a href="#montador">Montar site</a>
+      <a href="#previa">Prévia</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+    <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false">Som: off</button>
+  </header>
+
+  <main>
+    <section class="hero section-pad">
+      <div class="hero-copy">
+        <div class="pill">⚡ orçamento ao vivo • sem enrolação • direto no WhatsApp</div>
+        <h1>Monte o site do seu jeito em poucos cliques.</h1>
+        <p>
+          Escolha o tipo de site, o visual, as páginas, as automações e veja na hora uma prévia com o preço atualizado.
+          Depois é só enviar tudo pronto para a BG Sites pelo WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#montador" class="btn primary">Criar meu orçamento</a>
+          <a href="#modelos" class="btn ghost">Ver modelos</a>
+        </div>
+        <div class="hero-stats" aria-label="Destaques">
+          <span><strong>2 min</strong> pra montar</span>
+          <span><strong>+40</strong> ideias de modelos</span>
+          <span><strong>20%</strong> off acima de R$ 800</span>
+        </div>
+      </div>
+
+      <aside class="hero-widget" aria-label="Resumo do montador">
+        <div class="widget-window">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="widget-line big"></div>
+          <div class="widget-grid">
+            <div></div><div></div><div></div>
+          </div>
+          <div class="widget-price">
+            <span>orçamento agora</span>
+            <strong id="heroPrice">R$ 399,90</strong>
+          </div>
+        </div>
+        <div class="floating-tag tag-one">prévia ao vivo</div>
+        <div class="floating-tag tag-two">sem pegar o site antes de fechar</div>
+      </aside>
+    </section>
+
+    <section class="section-pad how-it-works" aria-label="Como funciona">
+      <div class="step-card"><b>1</b><span>Escolha um modelo</span></div>
+      <div class="step-card"><b>2</b><span>Marque o que precisa</span></div>
+      <div class="step-card"><b>3</b><span>Veja preço e prévia</span></div>
+      <div class="step-card"><b>4</b><span>Envie o pedido no WhatsApp</span></div>
+    </section>
+
+    <section class="section-pad templates-section" id="modelos">
+      <div class="section-title">
+        <span class="eyebrow">modelos prontos para escolher</span>
+        <h2>Designs de exemplo por tipo de negócio</h2>
+        <p>O cliente só escolhe a ideia visual. O código/site final não fica disponível antes de fechar o pagamento.</p>
+      </div>
+
+      <div class="filter-row" id="filterRow" role="list" aria-label="Filtros de modelos"></div>
+      <div class="template-grid" id="templateGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section-pad builder-section" id="montador">
+      <div class="section-title compact">
+        <span class="eyebrow">montador fácil</span>
+        <h2>Agora personalize o site</h2>
+        <p>Quanto mais a pessoa seleciona, mais a prévia e o preço mudam automaticamente.</p>
+      </div>
+
+      <div class="builder-layout">
+        <form class="builder-panel" id="quoteForm">
+          <div class="form-block">
+            <div class="block-head">
+              <span>01</span>
+              <div>
+                <h3>Informações rápidas</h3>
+                <p>Usado para montar a mensagem automática.</p>
+              </div>
+            </div>
+            <label>
+              Nome do negócio
+              <input id="businessName" type="text" maxlength="50" placeholder="Ex: Studio Bella, Loja Impacto, Nutri Ana" />
+            </label>
+            <div class="two-cols">
+              <label>
+                Segmento
+                <input id="segmentInput" type="text" maxlength="40" placeholder="Ex: estética, roupa, academia" />
+              </label>
+              <label>
+                Cidade / região
+                <input id="cityInput" type="text" maxlength="40" placeholder="Ex: Belo Horizonte" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <div class="block-head">
+              <span>02</span>
+              <div>
+                <h3>Tipo de site</h3>
+                <p>Escolha a estrutura principal.</p>
+              </div>
+            </div>
+            <div class="option-grid" id="siteTypeOptions"></div>
+          </div>
+
+          <div class="form-block">
+            <div class="block-head">
+              <span>03</span>
+              <div>
+                <h3>Estilo visual</h3>
+                <p>Simples, bonito e com personalidade.</p>
+              </div>
+            </div>
+            <div class="chip-grid" id="styleOptions"></div>
+          </div>
+
+          <div class="form-block">
+            <div class="block-head">
+              <span>04</span>
+              <div>
+                <h3>Capa do site</h3>
+                <p>Como a primeira tela deve chamar atenção?</p>
+              </div>
+            </div>
+            <div class="chip-grid" id="coverOptions"></div>
+          </div>
+
+          <div class="form-block">
+            <div class="block-head">
+              <span>05</span>
+              <div>
+                <h3>Páginas e conteúdo</h3>
+                <p>Marque as seções que o site precisa ter.</p>
+              </div>
+            </div>
+            <div class="check-grid" id="pageOptions"></div>
+            <label class="range-label">
+              Quantidade aproximada de produtos/itens
+              <input id="itemsRange" type="range" min="0" max="100" value="12" step="1" />
+              <span><strong id="itemsValue">12</strong> itens</span>
+            </label>
+          </div>
+
+          <div class="form-block">
+            <div class="block-head">
+              <span>06</span>
+              <div>
+                <h3>Automações e extras</h3>
+                <p>Escolha o que deixa o site mais completo.</p>
+              </div>
+            </div>
+            <div class="extras-tabs" id="extrasTabs"></div>
+            <div class="check-grid extras-grid" id="extraOptions"></div>
+          </div>
+
+          <div class="form-block" id="orcamento">
+            <div class="block-head">
+              <span>07</span>
+              <div>
+                <h3>Pagamento e observação</h3>
+                <p>O pedido vai com tudo organizado para o WhatsApp.</p>
+              </div>
+            </div>
+            <div class="chip-grid" id="paymentOptions"></div>
+            <label>
+              Observação do cliente
+              <textarea id="notesInput" rows="4" maxlength="300" placeholder="Ex: quero um site moderno, com WhatsApp destacado e entrega rápida."></textarea>
+            </label>
+          </div>
+        </form>
+
+        <aside class="preview-column" id="previa">
+          <div class="preview-sticky">
+            <div class="live-card">
+              <div class="live-card-head">
+                <div>
+                  <span class="eyebrow">prévia ao vivo</span>
+                  <h3 id="previewNameSmall">BG Sites Preview</h3>
+                </div>
+                <span class="status-dot">ao vivo</span>
+              </div>
+              <div class="site-preview" id="sitePreview">
+                <div class="browser-bar"><i></i><i></i><i></i><span id="previewUrl">bgsites.com/preview</span></div>
+                <div class="preview-hero">
+                  <div>
+                    <small id="previewTag">Site profissional</small>
+                    <h4 id="previewTitle">Seu negócio pronto para vender mais online.</h4>
+                    <p id="previewDesc">Uma página simples, bonita e focada em transformar visitantes em clientes.</p>
+                    <button type="button" id="previewCta">Chamar no WhatsApp</button>
+                  </div>
+                  <div class="preview-art" id="previewArt">✨</div>
+                </div>
+                <div class="preview-sections" id="previewSections"></div>
+              </div>
+            </div>
+
+            <div class="price-card">
+              <span class="eyebrow">orçamento atualizado</span>
+              <div class="price-row">
+                <div>
+                  <small>valor estimado</small>
+                  <strong id="totalPrice">R$ 399,90</strong>
+                </div>
+                <span id="discountBadge" class="discount hidden">20% off</span>
+              </div>
+              <div class="price-details" id="priceDetails"></div>
+              <a class="btn primary full" id="whatsappButton" target="_blank" rel="noopener">Quero meu site pronto</a>
+              <button class="btn soft full" type="button" id="copyButton">Copiar resumo do orçamento</button>
+              <p class="microcopy">Valores estimados. O fechamento final acontece pelo WhatsApp com Pix ou Mercado Pago.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-pad idea-section">
+      <div class="section-title compact">
+        <span class="eyebrow">frases de venda</span>
+        <h2>Chamadas que aparecem no site</h2>
+      </div>
+      <div class="headline-grid" id="headlineGrid"></div>
+    </section>
+  </main>
+
+  <div class="sticky-budget" aria-live="polite">
+    <div>
+      <small>Orçamento ao vivo</small>
+      <strong id="stickyPrice">R$ 399,90</strong>
+    </div>
+    <a href="#orcamento" class="btn primary mini">Finalizar</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
